@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="V-TAPER">
+<meta name="theme-color" content="#090a0c">
+
+<title>V-TAPER</title>
+
+<style>
+:root {
+    --bg: #08090b;
+    --card: #111317;
+    --card2: #17191e;
+    --border: #24272e;
+    --text: #f5f5f5;
+    --muted: #8f949d;
+    --accent: #b8ff3d;
+    --accent2: #8fdc21;
+    --danger: #ff5757;
+    --blue: #55aaff;
+    --radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 50% -10%, rgba(184,255,61,.08), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                 "SF Pro Text", Inter, Arial, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 100px;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px 16px 110px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 2px 22px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-date {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+h1 {
+    font-size: 32px;
+    line-height: 1.05;
+    margin: 5px 0 8px;
+    letter-spacing: -1.5px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 14px;
+}
+
+h3 {
+    font-size: 15px;
+    margin: 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg, #13151a, #0e1013);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.15);
+}
+
+.hero {
+    padding: 24px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(184,255,61,.13), transparent 40%),
+        linear-gradient(145deg,#15181d,#0d0f12);
+}
+
+.hero-title {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hero-number {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin: 8px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.progress {
+    height: 7px;
+    background: #25282d;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress > div {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 20px;
+}
+
+.exercise {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.exercise-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.exercise-name {
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.exercise-muscle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.badge {
+    background: rgba(184,255,61,.1);
+    color: var(--accent);
+    border: 1px solid rgba(184,255,61,.25);
+    border-radius: 999px;
+    padding: 5px 8px;
+    height: fit-content;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.target {
+    margin: 14px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.set-row {
+    display: grid;
+    grid-template-columns: 40px 1fr 1fr 1fr 42px;
+    gap: 6px;
+    align-items: center;
+    margin-top: 7px;
+}
+
+.set-number {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+input,
+select {
+    width: 100%;
+    background: #0b0d10;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--accent);
+}
+
+.check {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #0b0d10;
+    color: var(--muted);
+}
+
+.check.done {
+    background: var(--accent);
+    color: #081000;
+    border-color: var(--accent);
+}
+
+.primary {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 15px 18px;
+    background: var(--accent);
+    color: #081000;
+    font-weight: 900;
+    margin-top: 8px;
+}
+
+.secondary {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 15px;
+    background: var(--card2);
+    color: var(--text);
+    font-weight: 700;
+}
+
+.danger {
+    background: rgba(255,87,87,.1);
+    color: var(--danger);
+    border-color: rgba(255,87,87,.25);
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.row > * {
+    flex: 1;
+}
+
+.label {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 7px;
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.nav {
+    position: fixed;
+    z-index: 100;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 9px max(10px, env(safe-area-inset-left))
+             calc(9px + env(safe-area-inset-bottom))
+             max(10px, env(safe-area-inset-right));
+    background: rgba(8,9,11,.92);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+}
+
+.nav-inner {
+    width: min(700px,100%);
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+}
+
+.nav button {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    padding: 8px 3px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.nav button.active {
+    color: var(--accent);
+}
+
+.nav-icon {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.timer {
+    position: fixed;
+    z-index: 200;
+    left: 16px;
+    right: 16px;
+    bottom: 88px;
+    background: #171a1e;
+    border: 1px solid var(--accent);
+    border-radius: 18px;
+    padding: 14px;
+    display: none;
+    box-shadow: 0 15px 40px #000;
+}
+
+.timer.show {
+    display: block;
+}
+
+.timer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timer-number {
+    color: var(--accent);
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.big-input {
+    font-size: 28px;
+    font-weight: 800;
+    padding: 14px;
+}
+
+.macro {
+    text-align: center;
+}
+
+.macro-value {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.macro-label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.insight {
+    border-left: 3px solid var(--accent);
+    padding-left: 13px;
+    color: #d9dbe0;
+    line-height: 1.5;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 15px;
+}
+
+.small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.success {
+    color: var(--accent);
+}
+
+.warning {
+    color: #ffc857;
+}
+
+.danger-text {
+    color: var(--danger);
+}
+
+#toast {
+    position: fixed;
+    z-index: 500;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    bottom: 95px;
+    background: #f4f4f4;
+    color: #0b0b0b;
+    border-radius: 999px;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media(max-width:380px) {
+    .set-row {
+        grid-template-columns: 28px 1fr 1fr 1fr 38px;
+    }
+
+    .set-row input {
+        padding: 8px 5px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div class="logo">V<span>•</span>TAPER</div>
+    <div class="header-date" id="headerDate"></div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="screen active">
+
+    <div class="hero card">
+        <div class="hero-title">Today's Focus</div>
+        <h1 id="homeWorkoutName">Build the Width</h1>
+        <div class="subtitle" id="homeWorkoutSubtitle">
+            Lats • Side Delts • Rear Delts
+        </div>
+        <button class="primary" onclick="showScreen('workout')">
+            START WORKOUT
+        </button>
+    </div>
+
+    <div class="grid">
+        <div class="stat">
+            <div class="stat-label">Weight</div>
+            <div class="stat-value" id="homeWeight">--</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Calories</div>
+            <div class="stat-value" id="homeCalories">--</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Protein</div>
+            <div class="stat-value" id="homeProtein">--</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">Weekly Change</div>
+            <div class="stat-value" id="homeTrend">--</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>V-Taper Training Focus</h2>
+        <div class="small">Weekly emphasis based on your training plan.</div>
+
+        <div style="margin-top:18px">
+            <div class="row">
+                <span>Lat Width</span>
+                <strong>HIGH</strong>
+            </div>
+            <div class="progress"><div style="width:90%"></div></div>
+        </div>
+
+        <div style="margin-top:15px">
+            <div class="row">
+                <span>Side Delts</span>
+                <strong>HIGH</strong>
+            </div>
+            <div class="progress"><div style="width:85%"></div></div>
+        </div>
+
+        <div style="margin-top:15px">
+            <div class="row">
+                <span>Rear Delts</span>
+                <strong>HIGH</strong>
+            </div>
+            <div class="progress"><div style="width:78%"></div></div>
+        </div>
+
+        <div style="margin-top:15px">
+            <div class="row">
+                <span>Upper Chest</span>
+                <strong>MEDIUM</strong>
+            </div>
+            <div class="progress"><div style="width:62%"></div></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Coach Insight</h2>
+        <div class="insight" id="coachInsight">
+            Complete your profile to get personalized recommendations.
+        </div>
+    </div>
+
+</section>
+
+
+<!-- WORKOUT -->
+<section id="workout" class="screen">
+
+    <h1>Workout</h1>
+    <div class="subtitle" id="workoutSubtitle">Pull + Delts</div>
+
+    <div class="card">
+        <div class="row">
+            <div>
+                <div class="small">SESSION</div>
+                <strong id="workoutSessionStatus">Ready</strong>
+            </div>
+            <div style="text-align:right">
+                <div class="small">SETS</div>
+                <strong id="completedSets">0</strong>
+            </div>
+        </div>
+    </div>
+
+    <div id="exerciseList"></div>
+
+    <button class="primary" onclick="finishWorkout()">
+        FINISH WORKOUT
+    </button>
+
+</section>
+
+
+<!-- BULK -->
+<section id="bulk" class="screen">
+
+    <h1>Lean Bulk</h1>
+    <div class="subtitle">Build muscle without turning the bulk into a dirty bulk.</div>
+
+    <div class="card">
+
+        <div class="form-group">
+            <label class="label">Age</label>
+            <input id="bulkAge" type="number" placeholder="e.g. 20">
+        </div>
+
+        <div class="form-group">
+            <label class="label">Sex</label>
+            <select id="bulkSex">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label class="label">Height (cm)</label>
+                <input id="bulkHeight" type="number" placeholder="180">
+            </div>
+
+            <div class="form-group">
+                <label class="label">Weight (kg)</label>
+                <input id="bulkWeight" type="number" step="0.1" placeholder="75">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="label">Activity</label>
+            <select id="bulkActivity">
+                <option value="1.2">Sedentary</option>
+                <option value="1.375">Lightly active</option>
+                <option value="1.55" selected>Moderately active</option>
+                <option value="1.725">Very active</option>
+                <option value="1.9">Extremely active</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="label">Bulk style</label>
+            <select id="bulkStyle">
+                <option value="0.07" selected>Conservative</option>
+                <option value="0.10">Moderate</option>
+                <option value="0.15">Aggressive</option>
+            </select>
+        </div>
+
+        <button class="primary" onclick="calculateBulk()">
+            CALCULATE
+        </button>
+    </div>
+
+    <div id="bulkResults"></div>
+
+</section>
+
+
+<!-- PROGRESS -->
+<section id="progress" class="screen">
+
+    <h1>Progress</h1>
+    <div class="subtitle">Small improvements compound.</div>
+
+    <div class="card">
+        <h2>Body Weight</h2>
+
+        <div class="row">
+            <input id="weightInput" type="number" step="0.1" placeholder="kg">
+            <button class="secondary" onclick="addWeight()">ADD</button>
+        </div>
+
+        <div style="margin-top:18px" id="weightHistory"></div>
+    </div>
+
+    <div class="card">
+        <h2>Measurements</h2>
+
+        <div class="form-group">
+            <label class="label">Waist (cm)</label>
+            <input id="waistInput" type="number" step="0.1">
+        </div>
+
+        <div class="form-group">
+            <label class="label">Shoulders (cm)</label>
+            <input id="shoulderInput" type="number" step="0.1">
+        </div>
+
+        <div class="form-group">
+            <label class="label">Chest (cm)</label>
+            <input id="chestInput" type="number" step="0.1">
+        </div>
+
+        <div class="form-group">
+            <label class="label">Arm (cm)</label>
+            <input id="armInput" type="number" step="0.1">
+        </div>
+
+        <button class="primary" onclick="saveMeasurements()">
+            SAVE MEASUREMENTS
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>Shoulder / Waist Ratio</h2>
+        <div class="hero-number" id="ratioValue">--</div>
+        <div class="small">
+            A simple measurement ratio for tracking proportions over time.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Training History</h2>
+        <div id="workoutHistory"></div>
+    </div>
+
+</section>
+
+
+<!-- SETTINGS -->
+<section id="settings" class="screen">
+
+    <h1>Profile</h1>
+    <div class="subtitle">Your personal training setup.</div>
+
+    <div class="card">
+
+        <div class="form-group">
+            <label class="label">Name</label>
+            <input id="profileName" placeholder="Your name">
+        </div>
+
+        <div class="form-group">
+            <label class="label">Age</label>
+            <input id="profileAge" type="number">
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label class="label">Height (cm)</label>
+                <input id="profileHeight" type="number">
+            </div>
+
+            <div class="form-group">
+                <label class="label">Weight (kg)</label>
+                <input id="profileWeight" type="number" step="0.1">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="label">Training days per week</label>
+            <select id="trainingDays">
+                <option value="3">3 days</option>
+                <option value="4" selected>4 days</option>
+                <option value="5">5 days</option>
+                <option value="6">6 days</option>
+            </select>
+        </div>
+
+        <button class="primary" onclick="saveProfile()">
+            SAVE PROFILE
+        </button>
+
+    </div>
+
+    <div class="card">
+        <h2>Data</h2>
+
+        <button class="secondary" style="width:100%;margin-bottom:10px"
+                onclick="exportData()">
+            EXPORT MY DATA
+        </button>
+
+        <button class="secondary danger" style="width:100%"
+                onclick="resetData()">
+            DELETE ALL DATA
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="small">
+            Training and nutrition recommendations are estimates for planning
+            purposes and are not medical advice. If you have a medical
+            condition, injury, or specific health concern, consult an
+            appropriate healthcare professional.
+        </div>
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- TIMER -->
+<div class="timer" id="timer">
+    <div class="timer-inner">
+        <div>
+            <div class="small">REST</div>
+            <div class="timer-number" id="timerNumber">90</div>
+        </div>
+
+        <div class="row" style="flex:0 0 auto">
+            <button class="secondary" onclick="addTime(30)">+30</button>
+            <button class="secondary" onclick="skipTimer()">SKIP</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+
+<!-- NAV -->
+<nav class="nav">
+    <div class="nav-inner">
+        <button onclick="showScreen('home')" data-nav="home">
+            <span class="nav-icon">⌂</span>
+            Home
+        </button>
+
+        <button onclick="showScreen('workout')" data-nav="workout">
+            <span class="nav-icon">◆</span>
+            Workout
+        </button>
+
+        <button onclick="showScreen('bulk')" data-nav="bulk">
+            <span class="nav-icon">+</span>
+            Bulk
+        </button>
+
+        <button onclick="showScreen('progress')" data-nav="progress">
+            <span class="nav-icon">↗</span>
+            Progress
+        </button>
+
+        <button onclick="showScreen('settings')" data-nav="settings">
+            <span class="nav-icon">⚙</span>
+            Profile
+        </button>
+    </div>
+</nav>
+
+
+<script>
+
+const STORAGE_KEY = "vtaper_app_v1";
+
+const defaultData = {
+    profile: {
+        name: "",
+        age: "",
+        height: "",
+        weight: "",
+        trainingDays: 4
+    },
+    weights: [],
+    measurements: [],
+    workouts: []
+};
+
+let data = loadData();
+
+const workoutPlan = [
+    {
+        name: "Pull + Delts",
+        subtitle: "Lat width • Upper back • Side delts • Rear delts",
+        exercises: [
+            {name:"Lat Pulldown", muscle:"Lats", sets:3, min:8, max:12, rest:120},
+            {name:"Chest-Supported Row", muscle:"Upper Back", sets:3, min:8, max:12, rest:120},
+            {name:"Single-Arm Lat Pulldown", muscle:"Lats", sets:2, min:10, max:15, rest:90},
+            {name:"Cable Lateral Raise", muscle:"Side Delts", sets:4, min:12, max:20, rest:75},
+            {name:"Reverse Pec Deck", muscle:"Rear Delts", sets:3, min:12, max:20, rest:75},
+            {name:"Dumbbell Curl", muscle:"Biceps", sets:3, min:8, max:12, rest:90}
+        ]
+    },
+    {
+        name: "Lower A",
+        subtitle: "Legs • Glutes • Core",
+        exercises: [
+            {name:"Squat", muscle:"Quads / Glutes", sets:3, min:6, max:10, rest:150},
+            {name:"Romanian Deadlift", muscle:"Hamstrings", sets:3, min:8, max:12, rest:150},
+            {name:"Leg Press", muscle:"Quads", sets:3, min:10, max:15, rest:120},
+            {name:"Leg Curl", muscle:"Hamstrings", sets:3, min:10, max:15, rest:90},
+            {name:"Calf Raise", muscle:"Calves", sets:3, min:10, max:15, rest:75},
+            {name:"Cable Crunch", muscle:"Core", sets:3, min:10, max:15, rest:60}
+        ]
+    },
+    {
+        name: "Push + Upper Chest",
+        subtitle: "Upper chest • Shoulders • Triceps",
+        exercises: [
+            {name:"Incline Dumbbell Press", muscle:"Upper Chest", sets:3, min:8, max:12, rest:120},
+            {name:"Machine Chest Press", muscle:"Chest", sets:3, min:8, max:12, rest:120},
+            {name:"Machine Shoulder Press", muscle:"Shoulders", sets:2, min:8, max:12, rest:120},
+            {name:"Dumbbell Lateral Raise", muscle:"Side Delts", sets:4, min:12, max:20, rest:75},
+            {name:"Cable Fly", muscle:"Chest", sets:2, min:12, max:15, rest:75},
+            {name:"Cable Pushdown", muscle:"Triceps", sets:3, min:10, max:15, rest:75}
+        ]
+    },
+    {
+        name: "V-Taper Specialization",
+        subtitle: "Lats • Side delts • Rear delts • Arms",
+        exercises: [
+            {name:"Pull-Up", muscle:"Lats", sets:3, min:6, max:12, rest:150},
+            {name:"Seated Cable Row", muscle:"Back", sets:3, min:8, max:12, rest:120},
+            {name:"Straight-Arm Pulldown", muscle:"Lats", sets:3, min:12, max:15, rest:75},
+            {name:"Machine Lateral Raise", muscle:"Side Delts", sets:4, min:12, max:20, rest:75},
+            {name:"Rear Delt Fly", muscle:"Rear Delts", sets:3, min:12, max:20, rest:75},
+            {name:"Hammer Curl", muscle:"Biceps", sets:2, min:10, max:15, rest:90},
+            {name:"Overhead Cable Extension", muscle:"Triceps", sets:2, min:10, max:15, rest:90}
+        ]
+    }
+];
+
+let currentWorkout = workoutPlan[0];
+let timerSeconds = 0;
+let timerInterval = null;
+let currentSession = null;
+
+
+function loadData() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? {...defaultData, ...JSON.parse(raw)} : structuredClone(defaultData);
+    } catch(e) {
+        return structuredClone(defaultData);
+    }
+}
+
+function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function showToast(message) {
+    const el = document.getElementById("toast");
+    el.textContent = message;
+    el.classList.add("show");
+
+    setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function showScreen(name) {
+
+    document.querySelectorAll(".screen").forEach(x => {
+        x.classList.remove("active");
+    });
+
+    document.getElementById(name).classList.add("active");
+
+    document.querySelectorAll(".nav button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === name);
+    });
+
+    window.scrollTo({top:0, behavior:"smooth"});
+
+    if(name === "home") renderHome();
+    if(name === "progress") renderProgress();
+    if(name === "settings") loadProfileForm();
+    if(name === "workout") renderWorkout();
+}
+
+function getTodayIndex() {
+    return new Date().getDay() % workoutPlan.length;
+}
+
+function renderHome() {
+
+    currentWorkout = workoutPlan[getTodayIndex()];
+
+    document.getElementById("homeWorkoutName").textContent =
+        currentWorkout.name;
+
+    document.getElementById("homeWorkoutSubtitle").textContent =
+        currentWorkout.subtitle;
+
+    const weight = latestWeight();
+
+    document.getElementById("homeWeight").textContent =
+        weight ? weight.toFixed(1) + " kg" : "--";
+
+    const calories = localStorage.getItem("vtaper_calories");
+
+    document.getElementById("homeCalories").textContent =
+        calories ? calories : "--";
+
+    const protein = localStorage.getItem("vtaper_protein");
+
+    document.getElementById("homeProtein").textContent =
+        protein ? protein + "g" : "--";
+
+    document.getElementById("homeTrend").textContent =
+        getWeeklyTrend();
+
+    const name = data.profile.name;
+
+    document.getElementById("coachInsight").textContent =
+        name
+        ? getCoachInsight()
+        : "Go to Profile and enter your details. Then use Bulk to calculate your starting calorie and macro targets.";
+}
+
+function getCoachInsight() {
+
+    if(data.weights.length < 2) {
+        return "Start by logging your body weight consistently. The app will use the trend rather than reacting to a single weigh-in.";
+    }
+
+    const trend = weeklyTrendNumber();
+
+    if(trend > 0.4) {
+        return "Your recent weight trend is moving up quickly. If this continues, consider a smaller calorie surplus.";
+    }
+
+    if(trend > 0.05) {
+        return "Your weight is trending upward. Keep your calories consistent and focus on progressive overload.";
+    }
+
+    return "Your weight trend is not moving up much yet. If this continues for a couple of weeks, consider a small calorie increase.";
+}
+
+function renderWorkout() {
+
+    currentWorkout = workoutPlan[getTodayIndex()];
+
+    document.getElementById("workoutSubtitle").textContent =
+        currentWorkout.subtitle;
+
+    if(!currentSession) {
+        currentSession = {
+            start: Date.now(),
+            exercises: {}
+        };
+    }
+
+    const container = document.getElementById("exerciseList");
+    container.innerHTML = "";
+
+    currentWorkout.exercises.forEach((ex, exIndex) => {
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "exercise";
+
+        let html = `
+            <div class="exercise-top">
+                <div>
+                    <div class="exercise-name">${ex.name}</div>
+                    <div class="exercise-muscle">${ex.muscle}</div>
+                </div>
+                <div class="badge">${ex.min}-${ex.max}</div>
+            </div>
+
+            <div class="target">
+                ${ex.sets} working sets • ${ex.min}-${ex.max} reps • ${ex.rest}s rest
+            </div>
+        `;
+
+        for(let i=0;i<ex.sets;i++) {
+
+            const key = `${exIndex}-${i}`;
+
+            if(!currentSession.exercises[key]) {
+                currentSession.exercises[key] = {
+                    weight:"",
+                    reps:"",
+                    rir:"",
+                    done:false
+                };
+            }
+
+            const s = currentSession.exercises[key];
+
+            html += `
+                <div class="set-row">
+                    <div class="set-number">S${i+1}</div>
+
+                    <input
+                        type="number"
+                        step="0.5"
+                        placeholder="kg"
+                        value="${s.weight}"
+                        onchange="updateSet('${key}','weight',this.value)"
+                    >
+
+                    <input
+                        type="number"
+                        placeholder="reps"
+                        value="${s.reps}"
+                        onchange="updateSet('${key}','reps',this.value)"
+                    >
+
+                    <input
+                        type="number"
+                        placeholder="RIR"
+                        min="0"
+                        max="5"
+                        value="${s.rir}"
+                        onchange="updateSet('${key}','rir',this.value)"
+                    >
+
+                    <button
+                        class="check ${s.done ? "done" : ""}"
+                        onclick="completeSet('${key}',${ex.rest})">
+                        ${s.done ? "✓" : "○"}
+                    </button>
+                </div>
+            `;
+        }
+
+        wrapper.innerHTML = html;
+        container.appendChild(wrapper);
+    });
+
+    updateCompletedSets();
+}
+
+function updateSet(key, field, value) {
+
+    if(!currentSession) return;
+
+    if(!currentSession.exercises[key]) {
+        currentSession.exercises[key] = {};
+    }
+
+    currentSession.exercises[key][field] = value;
+}
+
+function completeSet(key, rest) {
+
+    const s = currentSession.exercises[key];
+
+    if(!s) return;
+
+    if(!s.weight || !s.reps) {
+        showToast("Enter weight and reps first.");
+        return;
+    }
+
+    s.done = !s.done;
+
+    saveData();
+
+    if(s.done) {
+        startTimer(rest);
+        showToast("Set completed.");
+    }
+
+    renderWorkout();
+}
+
+function updateCompletedSets() {
+
+    let completed = 0;
+
+    if(currentSession) {
+        Object.values(currentSession.exercises).forEach(s => {
+            if(s.done) completed++;
+        });
+    }
+
+    document.getElementById("completedSets").textContent = completed;
+}
+
+function finishWorkout() {
+
+    if(!currentSession) {
+        showToast("Start a workout first.");
+        return;
+    }
+
+    const entries = Object.values(currentSession.exercises);
+
+    const completed = entries.filter(x => x.done);
+
+    if(completed.length === 0) {
+        showToast("Complete at least one set.");
+        return;
+    }
+
+    const volume = completed.reduce((sum,x) => {
+        return sum + (Number(x.weight)||0) * (Number(x.reps)||0);
+    },0);
+
+    const duration = Math.round((Date.now()-currentSession.start)/60000);
+
+    data.workouts.unshift({
+        date: new Date().toISOString(),
+        workout: currentWorkout.name,
+        duration,
+        completedSets: completed.length,
+        volume,
+        exercises: currentSession.exercises
+    });
+
+    saveData();
+
+    currentSession = null;
+
+    alert(
+        `WORKOUT COMPLETE\n\n` +
+        `${currentWorkout.name}\n\n` +
+        `Duration: ${duration} min\n` +
+        `Sets: ${completed.length}\n` +
+        `Volume: ${Math.round(volume).toLocaleString()} kg`
+    );
+
+    showToast("Workout saved.");
+
+    showScreen("home");
+}
+
+function startTimer(seconds) {
+
+    clearInterval(timerInterval);
+
+    timerSeconds = seconds;
+
+    const timer = document.getElementById("timer");
+    timer.classList.add("show");
+
+    updateTimer();
+
+    timerInterval = setInterval(() => {
+
+        timerSeconds--;
+
+        updateTimer();
+
+        if(timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerSeconds = 0;
+            updateTimer();
+
+            if(navigator.vibrate) {
+                navigator.vibrate([200,100,200]);
+            }
+
+            showToast("Rest finished.");
+        }
+
+    },1000);
+}
+
+function updateTimer() {
+
+    const min = Math.floor(timerSeconds/60);
+    const sec = timerSeconds%60;
+
+    document.getElementById("timerNumber").textContent =
+        `${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+}
+
+function addTime(amount) {
+    timerSeconds += amount;
+    updateTimer();
+}
+
+function skipTimer() {
+    clearInterval(timerInterval);
+    timerSeconds = 0;
+    updateTimer();
+    document.getElementById("timer").classList.remove("show");
+}
+
+function calculateBulk() {
+
+    const age = Number(document.getElementById("bulkAge").value);
+    const sex = document.getElementById("bulkSex").value;
+    const height = Number(document.getElementById("bulkHeight").value);
+    const weight = Number(document.getElementById("bulkWeight").value);
+    const activity = Number(document.getElementById("bulkActivity").value);
+    const style = Number(document.getElementById("bulkStyle").value);
+
+    if(!age || !height || !weight) {
+        showToast("Enter age, height and weight.");
+        return;
+    }
+
+    let bmr;
+
+    if(sex === "male") {
+        bmr = 10*weight + 6.25*height - 5*age + 5;
+    } else {
+        bmr = 10*weight + 6.25*height - 5*age - 161;
+    }
+
+    const tdee = Math.round(bmr * activity);
+    const calories = Math.round(tdee * (1 + style));
+
+    const protein = Math.round(weight * 2.0);
+    const fat = Math.round(weight * 0.9);
+
+    const proteinCalories = protein*4;
+    const fatCalories = fat*9;
+
+    const carbs = Math.max(
+        0,
+        Math.round((calories-proteinCalories-fatCalories)/4)
+    );
+
+    localStorage.setItem("vtaper_calories",calories);
+    localStorage.setItem("vtaper_protein",protein);
+
+    document.getElementById("bulkResults").innerHTML = `
+        <div class="card hero">
+            <div class="hero-title">Estimated daily target</div>
+            <div class="hero-number">${calories}</div>
+            <div class="small">kcal / day</div>
+        </div>
+
+        <div class="grid">
+
+            <div class="stat macro">
+                <div class="macro-value">${protein}g</div>
+                <div class="macro-label">PROTEIN</div>
+            </div>
+
+            <div class="stat macro">
+                <div class="macro-value">${carbs}g</div>
+                <div class="macro-label">CARBS</div>
+            </div>
+
+            <div class="stat macro">
+                <div class="macro-value">${fat}g</div>
+                <div class="macro-label">FAT</div>
+            </div>
+
+            <div class="stat macro">
+                <div class="macro-value">${tdee}</div>
+                <div class="macro-label">EST. MAINTENANCE</div>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h2>Bulk strategy</h2>
+
+            <div class="insight">
+                Your starting target is an estimate. Use your body-weight
+                trend over several weeks rather than changing calories based
+                on one day's weight.
+            </div>
+
+            <div style="margin-top:15px" class="small">
+                Suggested approach: aim for a slow, controlled rate of gain
+                and adjust calories gradually if your trend is consistently
+                too slow or too fast.
+            </div>
+        </div>
+    `;
+
+    showToast("Bulk targets calculated.");
+}
+
+function addWeight() {
+
+    const value = Number(document.getElementById("weightInput").value);
+
+    if(!value || value < 20 || value > 400) {
+        showToast("Enter a valid body weight.");
+        return;
+    }
+
+    data.weights.push({
+        date: new Date().toISOString(),
+        weight: value
+    });
+
+    data.weights.sort((a,b) => new Date(a.date)-new Date(b.date));
+
+    saveData();
+
+    document.getElementById("weightInput").value = "";
+
+    renderProgress();
+
+    showToast("Weight saved.");
+}
+
+function latestWeight() {
+
+    if(!data.weights.length) {
+        if(data.profile.weight) return Number(data.profile.weight);
+        return null;
+    }
+
+    return data.weights[data.weights.length-1].weight;
+}
+
+function weeklyTrendNumber() {
+
+    if(data.weights.length < 2) return 0;
+
+    const now = Date.now();
+
+    const recent = data.weights.filter(x =>
+        now - new Date(x.date).getTime() <= 7*24*60*60*1000
+    );
+
+    const old = data.weights.filter(x =>
+        now - new Date(x.date).getTime() > 7*24*60*60*1000 &&
+        now - new Date(x.date).getTime() <= 14*24*60*60*1000
+    );
+
+    if(!recent.length || !old.length) return 0;
+
+    const recentAvg =
+        recent.reduce((s,x)=>s+x.weight,0)/recent.length;
+
+    const oldAvg =
+        old.reduce((s,x)=>s+x.weight,0)/old.length;
+
+    return recentAvg-oldAvg;
+}
+
+function getWeeklyTrend() {
+
+    const trend = weeklyTrendNumber();
+
+    if(trend === 0) return "--";
+
+    return `${trend > 0 ? "+" : ""}${trend.toFixed(2)} kg`;
+}
+
+function renderProgress() {
+
+    const history = document.getElementById("weightHistory");
+
+    if(!data.weights.length) {
+        history.innerHTML = `
+            <div class="empty">
+                No weight entries yet.<br>
+                Add your first weigh-in above.
+            </div>
+        `;
+    } else {
+
+        const latest = [...data.weights].reverse().slice(0,7);
+
+        history.innerHTML = latest.map(x => `
+            <div class="row"
+                 style="padding:10px 0;border-bottom:1px solid var(--border)">
+                <div class="small">
+                    ${new Date(x.date).toLocaleDateString()}
+                </div>
+                <strong style="text-align:right">
+                    ${Number(x.weight).toFixed(1)} kg
+                </strong>
+            </div>
+        `).join("");
+    }
+
+    const last = data.measurements[data.measurements.length-1];
+
+    if(last) {
+
+        document.getElementById("waistInput").value = last.waist || "";
+        document.getElementById("shoulderInput").value = last.shoulders || "";
+        document.getElementById("chestInput").value = last.chest || "";
+        document.getElementById("armInput").value = last.arm || "";
+
+        if(last.waist && last.shoulders) {
+            document.getElementById("ratioValue").textContent =
+                (last.shoulders/last.waist).toFixed(2);
+        }
+    }
+
+    renderWorkoutHistory();
+}
+
+function saveMeasurements() {
+
+    const waist = Number(document.getElementById("waistInput").value);
+    const shoulders = Number(document.getElementById("shoulderInput").value);
+    const chest = Number(document.getElementById("chestInput").value);
+    const arm = Number(document.getElementById("armInput").value);
+
+    data.measurements.push({
+        date: new Date().toISOString(),
+        waist,
+        shoulders,
+        chest,
+        arm
+    });
+
+    saveData();
+
+    renderProgress();
+
+    showToast("Measurements saved.");
+}
+
+function renderWorkoutHistory() {
+
+    const el = document.getElementById("workoutHistory");
+
+    if(!data.workouts.length) {
+        el.innerHTML = `
+            <div class="empty">
+                Finish your first workout to start tracking history.
+            </div>
+        `;
+        return;
+    }
+
+    el.innerHTML = data.workouts.slice(0,10).map(w => `
+        <div class="card" style="margin:10px 0;background:#0b0d10">
+            <div class="row">
+                <div>
+                    <strong>${w.workout}</strong>
+                    <div class="small">
+                        ${new Date(w.date).toLocaleDateString()}
+                    </div>
+                </div>
+                <div style="text-align:right">
+                    <strong>${w.completedSets}</strong>
+                    <div class="small">sets</div>
+                </div>
+            </div>
+
+            <div class="small" style="margin-top:10px">
+                ${w.duration} min • ${Math.round(w.volume).toLocaleString()} kg volume
+            </div>
+        </div>
+    `).join("");
+}
+
+function saveProfile() {
+
+    data.profile.name =
+        document.getElementById("profileName").value;
+
+    data.profile.age =
+        document.getElementById("profileAge").value;
+
+    data.profile.height =
+        document.getElementById("profileHeight").value;
+
+    data.profile.weight =
+        document.getElementById("profileWeight").value;
+
+    data.profile.trainingDays =
+        document.getElementById("trainingDays").value;
+
+    saveData();
+
+    if(data.profile.weight && !data.weights.length) {
+        data.weights.push({
+            date: new Date().toISOString(),
+            weight: Number(data.profile.weight)
+        });
+        saveData();
+    }
+
+    showToast("Profile saved.");
+
+    renderHome();
+}
+
+function loadProfileForm() {
+
+    document.getElementById("profileName").value =
+        data.profile.name || "";
+
+    document.getElementById("profileAge").value =
+        data.profile.age || "";
+
+    document.getElementById("profileHeight").value =
+        data.profile.height || "";
+
+    document.getElementById("profileWeight").value =
+        data.profile.weight || "";
+
+    document.getElementById("trainingDays").value =
+        data.profile.trainingDays || 4;
+}
+
+function exportData() {
+
+    const blob = new Blob(
+        [JSON.stringify(data,null,2)],
+        {type:"application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = "v-taper-data.json";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+    showToast("Data exported.");
+}
+
+function resetData() {
+
+    const confirmDelete = confirm(
+        "Delete ALL V-TAPER data? This cannot be undone."
+    );
+
+    if(!confirmDelete) return;
+
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem("vtaper_calories");
+    localStorage.removeItem("vtaper_protein");
+
+    data = structuredClone(defaultData);
+
+    currentSession = null;
+
+    showToast("All data deleted.");
+
+    setTimeout(() => location.reload(),800);
+}
+
+function init() {
+
+    document.getElementById("headerDate").textContent =
+        new Date().toLocaleDateString(undefined,{
+            month:"short",
+            day:"numeric"
+        });
+
+    renderHome();
+    loadProfileForm();
+
+    document.querySelector('[data-nav="home"]').classList.add("active");
+}
+
+init();
+
+</script>
+
+</body>
+</html>
